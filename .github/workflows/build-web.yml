@@ -18,10 +18,13 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y build-essential python3 zip
 
+      - name: Build host tools
+        run: make -C tools -j$(nproc)
+
       - name: Build
         run: |
           make -j$(nproc) CC=emcc CXX=em++ AR=emar AS=emcc CPP=cpp \
-            TARGET_WEB=1 WINDOWS_BUILD=0 ICON=0 WINDOWS_AUTO_BUILDER=1
+            TARGET_WEB=1 WINDOWS_BUILD=0 ICON=0
 
       - name: Bundle with relay
         run: |
